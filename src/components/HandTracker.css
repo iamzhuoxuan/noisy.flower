@@ -1,0 +1,171 @@
+.hand-tracker {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tracker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tracker-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.tracker-toggle:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 182, 193, 0.4);
+}
+
+.tracker-toggle.active {
+  background: rgba(80, 200, 120, 0.2);
+  border-color: rgba(80, 200, 120, 0.4);
+}
+
+.tracker-toggle.active.closed {
+  background: rgba(255, 182, 193, 0.2);
+  border-color: rgba(255, 182, 193, 0.4);
+}
+
+.tracker-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 手势提示文字 */
+.gesture-hint {
+  display: flex;
+  align-items: center;
+}
+
+.hint-text {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 300;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.hint-text.active {
+  color: rgba(255, 182, 193, 0.8);
+  font-weight: 400;
+}
+
+.hint-text.zone-active {
+  color: rgba(120, 200, 255, 0.9);
+  font-weight: 400;
+}
+
+/* 状态点 */
+.tracker-status {
+  display: flex;
+  align-items: center;
+  margin-left: 56px; /* 与按钮对齐 */
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.status-dot.detected {
+  background: rgba(80, 200, 120, 0.8);
+  box-shadow: 0 0 8px rgba(80, 200, 120, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.status-dot.zone-active {
+  background: rgba(120, 200, 255, 0.9);
+  box-shadow: 0 0 12px rgba(120, 200, 255, 0.7);
+  animation: none;
+  transform: scale(1.5);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* ============ 触发区域指示器 ============ */
+.zone-indicator {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 999;
+  transition: all 0.3s ease;
+}
+
+.zone-indicator.left {
+  left: 0;
+  background: linear-gradient(to right, rgba(120, 200, 255, 0.05), transparent);
+}
+
+.zone-indicator.right {
+  right: 0;
+  background: linear-gradient(to left, rgba(120, 200, 255, 0.05), transparent);
+}
+
+.zone-indicator.active {
+  width: 80px;
+}
+
+.zone-indicator.active.left {
+  background: linear-gradient(to right, rgba(120, 200, 255, 0.15), transparent);
+}
+
+.zone-indicator.active.right {
+  background: linear-gradient(to left, rgba(120, 200, 255, 0.15), transparent);
+}
+
+.zone-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(120, 200, 255, 0.4), rgba(120, 200, 255, 0.1));
+  transition: height 0.1s ease;
+}
+
+.zone-arrow {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.zone-indicator.active .zone-arrow {
+  color: rgba(120, 200, 255, 0.8);
+  transform: scale(1.2);
+  text-shadow: 0 0 20px rgba(120, 200, 255, 0.5);
+}
